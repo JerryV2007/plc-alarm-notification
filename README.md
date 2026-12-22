@@ -70,11 +70,11 @@ MicroLogix 1100  ──(relay output O:0/2, 24VDC)──►  PC817 optocoupler
 
 ### Ladder logic
 
-![Ladder logic part 1](images/ladder_1.png)
+![Ladder logic part 1](images/ladder_1.png.png)
 
-![Ladder logic part 2](images/ladder_2.png)
+![Ladder logic part 2](images/ladder__2.png.png)
 
-![Ladder logic part 3](images/ladder_3.png)
+![Ladder logic part 3](images/ladder_3.png.png)
 
 📄 [Full ladder program printout (PDF)](images/ladder_logic.pdf)
 
