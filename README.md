@@ -68,7 +68,15 @@ MicroLogix 1100  ──(relay output O:0/2, 24VDC)──►  PC817 optocoupler
 | B3:1/2 | HORN_CMD | Horn / notify command, on until acknowledged |
 | O:0/2 | ESP32_ALARM_OUT | Relay output to optocoupler |
 
-![Ladder logic](images/ladder_logic.png)
+### Ladder logic
+
+![Ladder logic part 1](images/ladder_1.png)
+
+![Ladder logic part 2](images/ladder_2.png)
+
+![Ladder logic part 3](images/ladder_3.png)
+
+📄 [Full ladder program printout (PDF)](images/ladder_logic.pdf)
 
 ## ESP32 firmware
 
