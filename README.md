@@ -4,7 +4,7 @@ An Allen-Bradley MicroLogix 1100 detects a vessel high-level condition, latches 
 
 **Personal home lab project** · Built December 2026 · Jerry Vestal, Milan, TN
 
-▶️ **Demo video:** [Watch the 60-second demo](PASTE_YOUTUBE_LINK_HERE)
+▶️ **Demo video:** [Watch the demo (1:46)](https://youtu.be/i4JBtCTdTEk)
 
 ![Panel photo](images/panel.jpg)
 
