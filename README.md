@@ -86,6 +86,28 @@ MicroLogix 1100  ──(relay output O:0/2, 24VDC)──►  PC817 optocoupler
 - Sends one notification when the alarm turns on and one when it clears
 - WiFi reconnect, HTTP retries, and serial diagnostics
 - Credentials are placeholders: enter your own WiFi and notification server before uploading
+  
+## Ignition SCADA layer (added Dec 2026)
+
+Ignition Maker Edition connects to the MicroLogix over EtherNet/IP and adds a
+SCADA alarm screen alongside the phone notification.
+
+- **Live tags** read from the PLC: RUNNING, HI_LVL, ALARM_LATCH, ALARM_ACKED
+- **Alarm** configured on ALARM_LATCH (High priority, "Engine Room")
+- **Perspective screen** with a live alarm table and a bound run/stop status indicator
+- **HMI acknowledge button** writes HMI_ACK (B3:0/4) to the PLC *and* acknowledges
+  the alarm in Ignition's alarm journal in one click
+
+| Running | Alarm active | Acknowledged & cleared |
+|---|---|---|
+| ![Running](images/ignition_running.png) | ![Alarm](images/ignition_alarm.png) | ![Acked](images/ignition_acked.png) |
+
+### PLC changes for the HMI acknowledge
+- Rung 7: `ALARM_LATCH` AND (`ACK_PB` OR `HMI_ACK`) latches `ALARM_ACKED`
+- Rung 12: `HMI_ACK` unlatches itself after use, a standard HMI pushbutton
+  handshake so the bit can't stick on if the network drops mid-press
+
+![HMI ack ladder](images/ladder_hmi_ack.png)
 
 ## Troubleshooting I worked through
 
@@ -98,11 +120,11 @@ MicroLogix 1100  ──(relay output O:0/2, 24VDC)──►  PC817 optocoupler
 
 ## Skills demonstrated
 
-Allen-Bradley ladder logic · seal-in and interlock design · alarm latch/acknowledge · I/O mapping · online editing (test/assemble) · 24VDC field wiring · optocoupler isolation · ESP32 / C++ · WiFi and HTTPS · systematic troubleshooting
+Allen-Bradley ladder logic · seal-in and interlock design · alarm latch/acknowledge · I/O mapping · online editing (test/assemble) · 24VDC field wiring · optocoupler isolation · ESP32 / C++ · WiFi and HTTPS · systematic troubleshooting · Ignition SCADA (Perspective, alarming, tag binding, Python scripting) · HMI–PLC handshake logic
 
 ## Next steps
 
-- [ ] Ignition SCADA screen with alarm table and HMI acknowledge
+- [X] Ignition SCADA screen with alarm table and HMI acknowledge
 - [ ] Self-hosted, access-controlled notification server
 - [ ] Cellular (LTE-M) version for sites without WiFi
 - [ ] Dedicated pushbuttons, PLC-driven panel buzzer, and a cleaned-up panel
