@@ -1,4 +1,4 @@
-# PLC-to-Phone Alarm Notification System
+# PLC-to-SCADA-to-Phone Alarm System, with Ignition
 
 An Allen-Bradley MicroLogix 1100 detects a vessel high-level condition, latches the alarm, trips the run circuit, and sends a push notification to a phone through an opto-isolated ESP32.
 
