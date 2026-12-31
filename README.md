@@ -67,6 +67,8 @@ MicroLogix 1100  ──(relay output O:0/2, 24VDC)──►  PC817 optocoupler
 | B3:2/1 | ALARM_ACKED | Alarm acknowledged |
 | B3:1/2 | HORN_CMD | Horn / notify command, on until acknowledged |
 | O:0/2 | ESP32_ALARM_OUT | Relay output to optocoupler |
+| B3:0/4 | HMI_ACK | Ignition HMI acknowledge (set by HMI, cleared by PLC) |
+| O:0/0 | START_LIGHT | Run status, read by Ignition as RUNNING |
 
 ### Ladder logic
 
